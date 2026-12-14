@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<section class="checkout-layout">
+  <div class="form-panel">
+    <p class="eyebrow dark">Checkout</p>
+    <h1>Delivery and payment</h1>
+    <form method="post">
+      <label for="delivery_address">Delivery address</label>
+      <textarea id="delivery_address" name="delivery_address" rows="3" autocomplete="street-address" required>{{ address|default('') }}</textarea>
+      <label for="payment_method">Payment method</label>
+      <select id="payment_method" name="payment_method" required>
+        <option value="cash">Cash on delivery</option>
+        <option value="card_demo">Demo card payment (simulated)</option>
+      </select>
+      <p class="notice">Demo only: card payment is simulated. No real card details are collected or charged.</p>
+      <button type="submit">Place order</button>
+    </form>
+  </div>
+  <aside class="summary-panel">
+    <h2>Order summary</h2>
+    <p class="muted">{{ items[0].restaurant_name }}</p>
+    {% for item in items %}
+    <div class="summary-line"><span>{{ item.quantity }} × {{ item.name }}</span><span>${{ "%.2f"|format(item.quantity * item.price) }}</span></div>
+    {% endfor %}
+    <div class="summary-line"><span>Delivery fee</span><span>${{ "%.2f"|format(restaurant.delivery_fee) }}</span></div>
+    <div class="summary-line total"><strong>Total</strong><strong>${{ "%.2f"|format(total) }}</strong></div>
+  </aside>
+</section>
+{% endblock %}

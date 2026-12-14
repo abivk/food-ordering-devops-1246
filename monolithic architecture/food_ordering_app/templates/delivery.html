@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Delivery management{% endblock %}
+{% block content %}
+<section class="section">
+  <p class="eyebrow dark">Delivery partner</p>
+  <h1>Delivery management</h1>
+  <p class="muted">Claim an available order, then update its status as it moves through delivery.</p>
+  {% if orders %}
+  <div class="delivery-list">
+    {% for order in orders %}
+    <article class="delivery-card">
+      <div class="section-heading">
+        <div><h2>Order #{{ order.id }}</h2><p class="muted">{{ order.restaurant_name }} · {{ order.customer_name }}</p></div>
+        <span class="status">{{ order.status }}</span>
+      </div>
+      <p><strong>Deliver to:</strong> {{ order.delivery_address }}</p>
+      {% if order.delivery_partner_id == g.user.id %}
+      {% if order.status != 'Delivered' %}
+      {% set next_status = statuses[statuses.index(order.status) + 1] %}
+      <form class="inline-form" action="{{ url_for('update_delivery_status', order_id=order.id) }}" method="post">
+        <input type="hidden" name="status" value="{{ next_status }}">
+        <button type="submit">Mark as {{ next_status }}</button>
+      </form>
+      {% else %}
+      <p class="status">Delivery complete</p>
+      {% endif %}
+      {% else %}
+      <form method="post" action="{{ url_for('claim_delivery', order_id=order.id) }}">
+        <button type="submit">Accept delivery</button>
+      </form>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><p>No deliveries are available right now.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

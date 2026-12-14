@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="form-panel narrow">
+  <p class="eyebrow dark">Join Goodfood</p>
+  <h1>Create an account</h1>
+  <p class="muted">Customers can order food. Delivery partners can claim and update deliveries.</p>
+  <form method="post" action="{{ url_for('create_account') }}">
+    <label for="name">Name</label>
+    <input id="name" name="name" autocomplete="name" required>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="password">Password <span class="muted">(at least 8 characters)</span></label>
+    <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required>
+    <label for="role">Account type</label>
+    <select id="role" name="role">
+      <option value="customer">Customer</option>
+      <option value="delivery">Delivery partner</option>
+    </select>
+    <button type="submit">Create account</button>
+  </form>
+  <p class="form-footnote">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+</section>
+{% endblock %}

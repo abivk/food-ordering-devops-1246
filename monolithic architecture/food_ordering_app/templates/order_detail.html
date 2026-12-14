@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block content %}
+<section class="section">
+  <p class="eyebrow dark">Order tracking</p>
+  <h1>Order #{{ order.id }}</h1>
+  <p class="muted">{{ order.restaurant_name }} · placed {{ order.created_at }}</p>
+  <div class="tracking-panel">
+    <h2>Delivery status</h2>
+    <ol class="status-steps">
+      {% for status in statuses %}
+      <li class="{% if statuses.index(order.status) >= loop.index0 %}complete{% endif %}">{{ status }}</li>
+      {% endfor %}
+    </ol>
+    <p><strong>Current status:</strong> {{ order.status }}</p>
+    <p><strong>Delivery partner:</strong> {{ order.delivery_partner_name or 'Waiting for assignment' }}</p>
+    <p><strong>Delivering to:</strong> {{ order.delivery_address }}</p>
+  </div>
+  <div class="detail-grid">
+    <section class="summary-panel">
+      <h2>Items</h2>
+      {% for item in items %}
+      <div class="summary-line"><span>{{ item.quantity }} × {{ item.name }}</span><span>${{ "%.2f"|format(item.quantity * item.unit_price) }}</span></div>
+      {% endfor %}
+      <div class="summary-line"><span>Items subtotal</span><span>${{ "%.2f"|format(subtotal) }}</span></div>
+      <div class="summary-line"><span>Delivery fee</span><span>${{ "%.2f"|format(order.delivery_fee) }}</span></div>
+      <div class="summary-line total"><strong>Total</strong><strong>${{ "%.2f"|format(total) }}</strong></div>
+    </section>
+    <section class="summary-panel">
+      <h2>Payment</h2>
+      <p>{{ 'Demo card payment' if order.payment_method == 'card_demo' else 'Cash on delivery' }}</p>
+      <p><strong>Status:</strong> {{ order.payment_status }}</p>
+      {% if order.payment_method == 'card_demo' %}<p class="notice">This is a simulated payment. No real payment was processed.</p>{% endif %}
+      {% if order.payment_reference %}<p class="muted">Reference: {{ order.payment_reference }}</p>{% endif %}
+    </section>
+  </div>
+  <a class="back-link" href="{{ url_for('order_history') }}">Back to my orders</a>
+</section>
+{% endblock %}

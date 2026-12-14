@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ restaurant.name }}{% endblock %}
+{% block content %}
+<header class="hero compact">
+  <p class="eyebrow">{{ restaurant.cuisine }}</p>
+  <h1>{{ restaurant.name }}</h1>
+  <p>{{ restaurant.description }}</p>
+  <p class="hero-meta">Delivery fee: ${{ "%.2f"|format(restaurant.delivery_fee) }}</p>
+</header>
+
+<section class="section">
+  <div class="section-heading"><h2>Menu</h2><a href="{{ url_for('index') }}">All restaurants</a></div>
+  {% if menu_items %}
+  <div class="menu-grid">
+    {% for item in menu_items %}
+    <article class="menu-card">
+      <div><h3>{{ item.name }}</h3><p class="muted">{{ item.description }}</p><strong class="price">${{ "%.2f"|format(item.price) }}</strong></div>
+      {% if g.user and g.user.role == 'customer' %}
+      <form class="add-form" action="{{ url_for('add_to_cart') }}" method="post">
+        <input type="hidden" name="menu_item_id" value="{{ item.id }}">
+        <label class="sr-only" for="qty-{{ item.id }}">Quantity</label>
+        <input id="qty-{{ item.id }}" name="quantity" type="number" min="1" max="20" value="1" aria-label="Quantity for {{ item.name }}">
+        <button type="submit">Add to cart</button>
+      </form>
+      {% elif not g.user %}
+      <a class="button-link" href="{{ url_for('login') }}">Sign in to order</a>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><p>This restaurant has no menu items yet.</p></div>
+  {% endif %}
+</section>
+{% endblock %}
