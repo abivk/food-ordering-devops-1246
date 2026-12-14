@@ -28,7 +28,7 @@
       <p class="cuisine">{{ restaurant.cuisine }}</p>
       <h3>{{ restaurant.name }}</h3>
       <p class="muted">{{ restaurant.description }}</p>
-      <p class="meta">{{ restaurant.menu_count }} menu items · ${{ "%.2f"|format(restaurant.delivery_fee) }} delivery</p>
+      <p class="meta">{{ restaurant.menu_count }} menu items · ₹{{ "%.2f"|format(restaurant.delivery_fee) }} delivery</p>
       <a class="button-link" href="{{ url_for('restaurant_detail', restaurant_id=restaurant.id) }}">View menu</a>
     </article>
     {% endfor %}

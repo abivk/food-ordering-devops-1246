@@ -5,7 +5,7 @@
   <p class="eyebrow">{{ restaurant.cuisine }}</p>
   <h1>{{ restaurant.name }}</h1>
   <p>{{ restaurant.description }}</p>
-  <p class="hero-meta">Delivery fee: ${{ "%.2f"|format(restaurant.delivery_fee) }}</p>
+  <p class="hero-meta">Delivery fee: ₹{{ "%.2f"|format(restaurant.delivery_fee) }}</p>
 </header>
 
 <section class="section">
@@ -14,7 +14,7 @@
   <div class="menu-grid">
     {% for item in menu_items %}
     <article class="menu-card">
-      <div><h3>{{ item.name }}</h3><p class="muted">{{ item.description }}</p><strong class="price">${{ "%.2f"|format(item.price) }}</strong></div>
+      <div><h3>{{ item.name }}</h3><p class="muted">{{ item.description }}</p><strong class="price">₹{{ "%.2f"|format(item.price) }}</strong></div>
       {% if g.user and g.user.role == 'customer' %}
       <form class="add-form" action="{{ url_for('add_to_cart') }}" method="post">
         <input type="hidden" name="menu_item_id" value="{{ item.id }}">

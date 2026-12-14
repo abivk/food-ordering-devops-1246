@@ -20,11 +20,11 @@
     <section class="summary-panel">
       <h2>Items</h2>
       {% for item in items %}
-      <div class="summary-line"><span>{{ item.quantity }} × {{ item.name }}</span><span>${{ "%.2f"|format(item.quantity * item.unit_price) }}</span></div>
+      <div class="summary-line"><span>{{ item.quantity }} × {{ item.name }}</span><span>₹{{ "%.2f"|format(item.quantity * item.unit_price) }}</span></div>
       {% endfor %}
-      <div class="summary-line"><span>Items subtotal</span><span>${{ "%.2f"|format(subtotal) }}</span></div>
-      <div class="summary-line"><span>Delivery fee</span><span>${{ "%.2f"|format(order.delivery_fee) }}</span></div>
-      <div class="summary-line total"><strong>Total</strong><strong>${{ "%.2f"|format(total) }}</strong></div>
+      <div class="summary-line"><span>Items subtotal</span><span>₹{{ "%.2f"|format(subtotal) }}</span></div>
+      <div class="summary-line"><span>Delivery fee</span><span>₹{{ "%.2f"|format(order.delivery_fee) }}</span></div>
+      <div class="summary-line total"><strong>Total</strong><strong>₹{{ "%.2f"|format(total) }}</strong></div>
     </section>
     <section class="summary-panel">
       <h2>Payment</h2>
