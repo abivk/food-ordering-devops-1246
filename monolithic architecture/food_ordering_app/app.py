@@ -12,7 +12,7 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get(
     "FLASK_SECRET_KEY", "local-development-key-change-before-deployment"
 )
-DATABASE = Path(__file__).with_name("food_ordering.db")
+DATABASE = Path(os.environ.get("DATABASE_PATH", Path(__file__).with_name("food_ordering.db")))
 ORDER_STATUSES = ("Received", "Preparing", "Picked up", "Delivered")
 PAYMENT_METHODS = {"cash": "Cash on delivery", "card_demo": "Demo card payment"}
 
@@ -31,6 +31,7 @@ def ensure_column(db, table, column, declaration):
 
 
 def initialize_db():
+    DATABASE.parent.mkdir(parents=True, exist_ok=True)
     with closing(connect_db()) as db, db:
         db.executescript(
             """

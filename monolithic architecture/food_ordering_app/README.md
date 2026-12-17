@@ -21,3 +21,9 @@ python app.py
 ```
 
 Open http://127.0.0.1:5000. The SQLite database is created and seeded automatically. Set `FLASK_SECRET_KEY` to a unique secret before exposing the app beyond local development.
+
+## Deploy to Render
+
+The repository includes a Render Blueprint in `render.yaml`. In Render, choose **New > Blueprint**, select this repository and its `main` branch, then apply the Blueprint to create the Python web service.
+
+The Blueprint uses Render's free instance plan and generates `FLASK_SECRET_KEY`. SQLite is stored in the service's ephemeral filesystem, so database contents can be lost when the service restarts or redeploys. Persistent disks require a paid Render plan.
