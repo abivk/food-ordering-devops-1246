@@ -1,0 +1,63 @@
+services:
+  - type: web
+    name: user-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn user_service.app:app
+
+  - type: web
+    name: restaurant-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn restaurant_service.app:app
+
+  - type: web
+    name: menu-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn menu_service.app:app
+
+  - type: web
+    name: cart-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn cart_service.app:app
+
+  - type: web
+    name: order-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn order_service.app:app
+
+  - type: web
+    name: payment-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn payment_service.app:app
+
+  - type: web
+    name: tracking-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn tracking_service.app:app
+
+  - type: web
+    name: delivery-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn delivery_service.app:app
+
+  - type: web
+    name: food-ordering-gateway
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn api_gateway.app:app

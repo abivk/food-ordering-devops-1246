@@ -1,12 +1,113 @@
 services:
   - type: web
-    name: food-ordering-app
+    name: user-service
     runtime: python
-    plan: free
-    rootDir: monolithic architecture/food_ordering_app
+    rootDir: microservices
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    startCommand: gunicorn user_service.app:app
+    healthCheckPath: /health
+
+  - type: web
+    name: restaurant-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn restaurant_service.app:app
+    healthCheckPath: /health
+
+  - type: web
+    name: menu-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn menu_service.app:app
+    healthCheckPath: /health
+
+  - type: web
+    name: cart-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn cart_service.app:app
+    healthCheckPath: /health
+
+  - type: web
+    name: order-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn order_service.app:app
+    healthCheckPath: /health
+
+  - type: web
+    name: payment-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn payment_service.app:app
+    healthCheckPath: /health
+
+  - type: web
+    name: tracking-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn tracking_service.app:app
+    healthCheckPath: /health
+
+  - type: web
+    name: delivery-service
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn delivery_service.app:app
+    healthCheckPath: /health
+
+  - type: web
+    name: food-ordering-gateway
+    runtime: python
+    rootDir: microservices
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn api_gateway.app:app
     healthCheckPath: /
     envVars:
-      - key: FLASK_SECRET_KEY
-        generateValue: true
+      - key: USER_SERVICE_URL
+        fromService:
+          name: user-service
+          type: web
+          property: host
+      - key: RESTAURANT_SERVICE_URL
+        fromService:
+          name: restaurant-service
+          type: web
+          property: host
+      - key: MENU_SERVICE_URL
+        fromService:
+          name: menu-service
+          type: web
+          property: host
+      - key: CART_SERVICE_URL
+        fromService:
+          name: cart-service
+          type: web
+          property: host
+      - key: ORDER_SERVICE_URL
+        fromService:
+          name: order-service
+          type: web
+          property: host
+      - key: PAYMENT_SERVICE_URL
+        fromService:
+          name: payment-service
+          type: web
+          property: host
+      - key: TRACKING_SERVICE_URL
+        fromService:
+          name: tracking-service
+          type: web
+          property: host
+      - key: DELIVERY_SERVICE_URL
+        fromService:
+          name: delivery-service
+          type: web
+          property: host
